@@ -1,0 +1,45 @@
+spring:
+  application:
+    name: cric-api
+  profiles:
+    active: mongo
+  kafka:
+    producer:
+      bootstrap-server: localhost:9092
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+#Actuator
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+        exclude: "env"
+      health:
+        show-details: always
+  server:
+    port: 9090
+
+
+#spring:
+#  application:
+#    name: cric-api
+#  config:
+#    activate:
+#      on-profiles: sql
+#  datasource:
+#    # mysql
+#    url: jdbc:mysql://${DB_HOST:localhost}:3306/cricketdb?createDatabaseIfNotExist=true
+#    username: root
+#    password: root
+#    driverClassName: com.mysql.cj.jdbc.Driver
+#  data:
+#    mongodb:
+#      database: testDB
+#      port: 27017
+#      host: localhost
+#  jpa:
+#    show-sql: true
+#    database-platform: org.hibernate.dialect.MySQLDialect
+#    hibernate:
+#      ddl-auto: update

@@ -1,0 +1,20 @@
+spring:
+  config:
+    activate:
+      on-profiles: sql
+  datasource:
+    # mysql
+    url: jdbc:mysql://${DB_HOST:localhost}:3306/cricketdb?createDatabaseIfNotExist=true
+    username: root
+    password: root
+    driverClassName: com.mysql.cj.jdbc.Driver
+  data:
+    mongodb:
+      database: testDB
+      port: 27017
+      host: localhost
+  jpa:
+    show-sql: true
+    database-platform: org.hibernate.dialect.MySQLDialect
+    hibernate:
+      ddl-auto: update

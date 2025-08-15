@@ -1,0 +1,14 @@
+spring:
+  config:
+    activate:
+      on-profiles: mongo
+  data:
+    mongodb:
+      database: testDB
+      port: 27017
+      host: localhost
+  # To avoid connecting to mysql when mongo profile is active
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration
+      - org.springframework.boot.autoconfigure.orm.jpa.HibernateJpaAutoConfiguration
