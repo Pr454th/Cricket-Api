@@ -2,7 +2,12 @@ spring:
   application:
     name: cric-api
   profiles:
-    active: mongo
+    active: sql
+  # custom username and password for spring security, default username will be user
+#  security:
+#    user:
+#      name: admin
+#      password: admin
   kafka:
     producer:
       bootstrap-server: localhost:9092
@@ -20,6 +25,8 @@ management:
   server:
     port: 9090
 
+jwt:
+  secret-key: 85421d158e8f3c60285d0c6551fa79c41297cbb52e2d7041b870e87ac516c460
 
 #spring:
 #  application:

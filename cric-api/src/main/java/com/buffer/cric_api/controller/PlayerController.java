@@ -2,11 +2,13 @@ package com.buffer.cric_api.controller;
 import com.buffer.cric_api.model.PlayerRequest;
 import com.buffer.cric_api.model.PlayerResponse;
 import com.buffer.cric_api.service.PlayerService;
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 import lombok.extern.log4j.Log4j2;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.web.csrf.CsrfToken;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -26,6 +28,11 @@ public class PlayerController {
         PlayerResponse response=service.addPlayer(request);
 
         return new ResponseEntity<>(response, HttpStatus.OK);
+    }
+
+    @GetMapping("/csrf")
+    public CsrfToken getToken(HttpServletRequest request){
+        return (CsrfToken) request.getAttribute("_csrf");
     }
 
     @GetMapping
